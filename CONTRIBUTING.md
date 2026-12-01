@@ -84,6 +84,7 @@ Use your own verified Git identity when taking responsibility for changes develo
 Check your identity with `git var GIT_AUTHOR_IDENT`. Before committing, install the optional local hook (review existing hooks before replacing anything):
 
 ```sh
+chmod +x .githooks/commit-msg
 git config core.hooksPath .githooks
 ```
 
