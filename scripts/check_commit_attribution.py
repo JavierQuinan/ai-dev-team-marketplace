@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-AI_EMAIL = re.compile(r"(?:^|[+])(?:claude|codex|chatgpt|copilot)(?:\[bot\])?@|@(?:anthropic\.com|claude\.ai)$", re.I)
+AI_EMAIL = re.compile(r"(?:^|[+])(?:claude|codex|chatgpt|copilot)(?:\[bot\])?@", re.I)
 AI_NAME = re.compile(r"^(?:claude(?: code)?|codex|chatgpt|github copilot)(?:\[bot\])?$", re.I)
 TRAILER = re.compile(r"^\s*Co-authored-by\s*:\s*(.*?)\s*<([^<>]+)>\s*$", re.I)
 
