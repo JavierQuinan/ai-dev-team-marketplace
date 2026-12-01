@@ -207,6 +207,12 @@ See [ROADMAP.md](ROADMAP.md) for remaining planned work in the 0.2.x line (advan
 
 This project's canonical documentation is in English for international open-source reach. Issues and discussions in other languages, including Spanish, are welcome.
 
+## Sponsorship
+
+Support the ongoing maintenance, validation, security improvements, documentation and development of the marketplace through [GitHub Sponsors](https://github.com/sponsors/JavierQuinan).
+
+Sponsorship is voluntary and does not guarantee feature delivery, dedicated support or specific deadlines. Funded development and maintenance engagements require a separate written agreement.
+
 ## License
 
 [Apache License 2.0](LICENSE).
