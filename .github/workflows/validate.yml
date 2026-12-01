@@ -15,6 +15,15 @@ jobs:
       # actions/checkout v7.0.1 — SHA-pinned per this repo's supply-chain hardening policy.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Validate new commit attribution
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 scripts/check_commit_attribution.py --range "$BASE_SHA..$HEAD_SHA"
 
       # actions/setup-python v7.1.0 — SHA-pinned; runs on the node24 runtime (no Node 20 deprecation warning).
       - name: Set up Python

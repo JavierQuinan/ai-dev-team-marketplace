@@ -76,3 +76,16 @@ Do not open a public issue for a security vulnerability — see [SECURITY.md](SE
 ## Multilingual support
 
 The canonical documentation is English, since this is an internationally-consumed open-source project. Issues and discussions in other languages (e.g. Spanish) are welcome; a maintainer may respond in that language, but canonical docs and skill content stay in English for consistency.
+
+## Commit attribution
+
+Use your own verified Git identity when taking responsibility for changes developed with AI assistance. Do not add automatic AI co-author trailers unless they accurately represent attribution required by applicable terms; raise such cases with the maintainer before merging. Preserve legitimate human co-authorship, third-party notices and dependency bot authorship. Never rewrite historical attribution simply to change contributor statistics.
+
+Check your identity with `git var GIT_AUTHOR_IDENT`. Before committing, install the optional local hook (review existing hooks before replacing anything):
+
+```sh
+chmod +x .githooks/commit-msg
+git config core.hooksPath .githooks
+```
+
+CI checks newly introduced commits, not historical commits. The check is a metadata heuristic, not proof of authorship. Review false positives with the maintainer.
