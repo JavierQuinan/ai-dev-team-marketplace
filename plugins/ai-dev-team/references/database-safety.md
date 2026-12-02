@@ -86,3 +86,27 @@ Detect and follow whatever migration tool the project already uses — don't int
 | Contract (drop old column/table) | Deploy code first (stop using it), migrate second |
 | Rename | Never in one step — expand (add new) → dual-write/backfill → deploy reads-from-new → contract (drop old) |
 | Type change, backward-compatible | Migrate first if the old type still round-trips through the new one; otherwise treat as a rename |
+
+## Optional managed PostgreSQL: Neon
+
+Neon is a suitable managed PostgreSQL option for applications that need isolated development databases and migration rehearsal. It is not required by this toolkit. See the [Neon branching workflows](https://neon.com/branching) and [Neon documentation](https://neon.com/docs/).
+
+- Use a dedicated test project or branch derived from a synthetic-data-only parent. A branch can inherit real data and privileges; a branch name, remote endpoint or isolation alone never proves LEVEL 3. Schema-only branching, where available, still requires verification of data, credentials and access. Do not copy customer data into development or CI.
+- Record non-secret project/branch identity, intended endpoint, database, role, seed provenance and expiry. Verify these against trusted configuration before any execution. Unknown, shared, staging or production targets remain LEVEL 4; the agent stops before execution. LEVEL 5 still requires explicit confirmation on a proven disposable target.
+- Prefer direct connections for migration tools requiring session state, advisory locks or unsupported transaction-pooler behavior. Use pooled connections for application workloads where appropriate; verify ORM/driver compatibility and TLS certificate/hostname validation. Example variable names are `DATABASE_URL` and `DIRECT_URL`; follow the application's actual configuration. Never expose their values in logs, prompts, command arguments or documentation.
+- Keep test and production credentials separate, use least-privilege roles, and restrict CI secrets to trusted jobs. Never give untrusted fork PRs database credentials. Rehearse migrations with the existing tool, compare schema changes and verify rollback limitations; branch deletion is a separate authorized cleanup action, not an automatic rollback of production.
+
+### Human-run rehearsal example (synthetic test branch only)
+
+1. In the Neon console, create an isolated branch from a synthetic-only parent, with dedicated credentials and a defined lifetime. Verify the target, absence of real data, and access restrictions before continuing.
+2. Configure a local secret store or protected CI environment with the branch-specific direct connection using the existing migration tool's configuration. Do not print connection strings.
+3. Using the project's existing migration tool, run its supported status/dry-run check, review the planned SQL, then apply only an approved additive test migration. For example, a migration may add a nullable `notes text` column to a synthetic `settings` table. Verify the resulting schema with the read-only query below through the configured client.
+
+```sql
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'public' AND table_name = 'settings'
+  AND column_name = 'notes';
+```
+
+4. Record expected versus observed schema, test results and rollback limitations without secrets. Recheck against the latest target schema before promotion. A human separately authorizes branch cleanup. No production migration or live Neon validation is implied by this example.
