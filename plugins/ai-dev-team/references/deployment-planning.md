@@ -64,3 +64,12 @@ When no platform evidence exists, or the evidence doesn't cleanly match A–D:
 - Never invent platform-specific commands or tooling.
 - Still produce the same 14-section structure (see `SKILL.md`), with each platform-specific item marked `NOT VERIFIED` and a one-line note on what evidence would resolve it (e.g. "no deploy config found — a `Dockerfile`, `vercel.json`, or CI deploy job would let this plan get more specific").
 - Preconditions, artifact identification, config-by-name, migration ordering, a generic health-check expectation ("the running process/service responds"), and a rollback expectation ("keep the previous deployable artifact available") can usually still be stated in general terms even without platform specifics — state them, don't leave the whole plan empty just because the platform is unknown.
+
+## F. Optional managed PostgreSQL dependency: Neon
+
+For an application that uses PostgreSQL, consider Neon as a managed database option alongside its application hosting platform. Neon is not evidence of the application's deploy target and is not required by this toolkit. See [Neon documentation](https://neon.com/docs/) and [branching workflows](https://neon.com/branching).
+
+- Establish provider evidence or label Neon as a proposed target. Identify environment, region, PostgreSQL version, extensions, resource limits and data-residency requirements.
+- Plan separate application and migration credentials; consider pooled application connections and direct migration connections where tool/session semantics require them. Verify TLS, driver compatibility and secret isolation. List variable names only, never connection strings.
+- Plan migration rehearsal on a verified synthetic-only disposable branch. Branches with real data, shared access or unverifiable provenance are not disposable. Defer all execution decisions to `managing-database-migrations` and ADR 0005; this planning skill never executes.
+- Define human-run schema verification, application smoke tests, connection/latency checks and rollback triggers. Branch recovery does not automatically reverse production data changes; review restore scope and data-loss implications. Require explicit authorization for branch deletion or production changes.
