@@ -8,6 +8,7 @@ A reusable AI software-development team for Claude Code: codebase analysis, proj
 |---|---|
 | `continuing-project-work` | "continúa", "resume", "pick up where we left off" |
 | `orchestrating-development-team` | Multi-discipline or end-to-end delivery request |
+| `optimizing-development-resources` | Unreleased: local resources, CI quota, redundant builds and safe runner planning |
 | `analyzing-codebase` | Understanding an unfamiliar repo before planning/implementing |
 | `planning-implementation` | Sizing and scoping a non-trivial change before coding, including API-contract compatibility/rollout planning |
 | `implementing-features` | The actual coding step |
@@ -23,7 +24,7 @@ A reusable AI software-development team for Claude Code: codebase analysis, proj
 
 Invoke directly as `/ai-dev-team:<skill-name>`, or describe the task in natural language and let Claude select the matching skill.
 
-In addition to the 14 user-facing skills above, the plugin includes one internal, non-user-invocable `enforcing-safety-baseline` skill (`user-invocable: false`) so every skill and all ten agents below can carry the same evidence/safety policy without duplicating it. See [Shared references](#shared-references).
+In addition to the user-facing skills above, the plugin includes one internal, non-user-invocable `enforcing-safety-baseline` skill (`user-invocable: false`) so every skill and all ten agents below can carry the same evidence/safety policy without duplicating it. See [Shared references](#shared-references).
 
 ## Agents
 
@@ -43,3 +44,7 @@ claude --plugin-dir ./plugins/ai-dev-team
 ```
 
 See the marketplace root [README.md](https://github.com/JavierQuinan/ai-dev-team-marketplace#readme) and [CONTRIBUTING.md](https://github.com/JavierQuinan/ai-dev-team-marketplace/blob/main/CONTRIBUTING.md) for full installation and contribution instructions. These are absolute links, not relative ones, because this file ships inside the plugin directory only — installing from the marketplace copies `plugins/ai-dev-team/` alone into the plugin cache, not the rest of this repository.
+
+## Unreleased resource-aware orchestration
+
+The orchestrator prefers Sonnet for coordination, Haiku for bounded exploration, and Opus for critical specialists, subject to runtime availability and the user's configuration. See [model routing](references/model-routing.md) and [resource optimization](skills/optimizing-development-resources/SKILL.md). This is guidance, not an automatic model or billing change. Runtime behavior and savings require validation.

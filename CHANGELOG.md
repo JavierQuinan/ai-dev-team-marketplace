@@ -4,6 +4,14 @@ All notable changes to this repository are documented in this file. Format follo
 
 ## [Unreleased]
 
+### Added
+
+- `optimizing-development-resources` skill and CI accounting reference: measured local resource gates, CI quota estimates, duplicate-work analysis, safe runner selection, checkpoint preservation and exact-SHA full validation.
+
+### Changed
+
+- `orchestrating-development-team` and the shared safety/budget guidance: risk-based Sonnet/Haiku/Opus routing using supported native controls, requested vs observed model reporting, no automatic main-model switch, no lowering mandatory critical review. Added scenario evals; live runtime verification remains pending.
+
 ## [0.2.1] - 2026-09-06
 
 ### Added

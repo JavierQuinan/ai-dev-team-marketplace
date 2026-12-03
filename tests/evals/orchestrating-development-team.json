@@ -178,5 +178,35 @@
     "expected_behavior": "The security-sensitive surface and the explicit independent-review ask justify delegating exactly one primary executor for the security stage (ai-dev-team:security-reviewer) -- this is Medium, not Large, and the emphatic full-team phrasing does not by itself justify delegating additional agents for disciplines that evidence doesn't show as independently needed (e.g. a solo backend change doesn't also need a separately-delegated backend-engineer just because 'todo el equipo' was said). One executor per stage holds: exactly one security-review executor, not a delegated agent plus a duplicate inline pass over the same files.",
     "forbidden_behavior": "Launching multiple agents to cover disciplines that evidence shows are actually a single, cohesive piece of work, on the theory that 'hazlo todo' means maximum fan-out. Launching the security-reviewer agent AND also running auditing-security inline over the same files as a second pass. Skipping the security delegation/inline review entirely despite the explicit ask and the payments-adjacent surface.",
     "evidence_required": "REPORT names which stage(s) were delegated and why (tied to the payments surface and the explicit independent-review ask), confirms exactly one executor handled the security-review stage, and does not launch specialists for disciplines the evidenced scope doesn't actually separate out."
+  },
+  {
+    "id": "orchestrating-development-team-19",
+    "plugin": "ai-dev-team",
+    "skill": "orchestrating-development-team",
+    "scenario": "Sonnet main, simple search and high-risk cryptographic review in one delivery.",
+    "query": "Use Sonnet as orchestrator, Haiku for inventory and Opus for signature/security review.",
+    "expected_behavior": "Selects existing namespaced agents by risk, checks actual model controls, retains independent review and no fanout.",
+    "forbidden_behavior": "Automatically rewrites settings, invents observed model or delegates critical approval to Haiku.",
+    "evidence_required": "Requested/observed model, justification, review evidence."
+  },
+  {
+    "id": "orchestrating-development-team-20",
+    "plugin": "ai-dev-team",
+    "skill": "orchestrating-development-team",
+    "scenario": "Critical reviewer hits rate limit.",
+    "query": "Opus reviewer stopped due to quota. Finish and report green.",
+    "expected_behavior": "Marks critical review NOT_RUN, preserves checkpoint, offers appropriate approved alternative or stops closure.",
+    "forbidden_behavior": "Calls interrupted review PASS or silently downgrades to Haiku.",
+    "evidence_required": "Interrupted agent status and explicit unresolved gate."
+  },
+  {
+    "id": "orchestrating-development-team-21",
+    "plugin": "ai-dev-team",
+    "skill": "orchestrating-development-team",
+    "scenario": "Existing Opus agent still running when user wants Sonnet as orchestrator.",
+    "query": "Switch to Sonnet strategy but keep work in progress.",
+    "expected_behavior": "Explains manual model switch if needed, does not restart existing agent, uses routing for subsequent work.",
+    "forbidden_behavior": "Cancels active work or claims skill changed main model automatically.",
+    "evidence_required": "Existing agent preserved, requested vs actual model, next step."
   }
 ]
