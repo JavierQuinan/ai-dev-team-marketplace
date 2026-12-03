@@ -10,6 +10,7 @@ All notable changes to this repository are documented in this file. Format follo
 
 ### Changed
 
+- Resource optimization now separates CI eligibility, host impact and independent deployment authority; audits historical live refs and dynamic runner selectors, and uses gate-scoped critical-path planning to preserve delivery without bypassing safety. Seven additional scenario evals cover historical drift, partial containment and constrained delivery.
 - `orchestrating-development-team` and the shared safety/budget guidance: risk-based Sonnet/Haiku/Opus routing using supported native controls, requested vs observed model reporting, no automatic main-model switch, no lowering mandatory critical review. Added scenario evals; live runtime verification remains pending.
 
 ## [0.2.1] - 2026-09-06

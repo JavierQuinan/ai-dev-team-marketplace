@@ -13,3 +13,6 @@ Treat locally stated memory/disk limits as constraints, not guarantees of peak c
 
 ## Report fields
 BUDGET_SOURCE, BILLING_PERIOD, ESTIMATED_JOB_MINUTES, CONFIRMED_BILLED_MINUTES, RESERVE, REMAINING_CONFIDENCE, REQUIRED_GATES, DUPLICATES, LOCAL_RESOURCE_GATE, RUNNER_TRUST, CHECKPOINT_SHA, CI_STATUS, NOT_RUN, NEXT_SAFE_STEP. Unknown values stay UNKNOWN.
+
+## Historical workflow drift and delivery scope
+Use [runner trust boundary](runner-trust-boundary.md) for effective eligibility across live refs; a passing default-branch workflow is not a repository-wide runner policy. Use [delivery critical path](delivery-critical-path.md) to keep unrelated work moving without relaxing required checks. CI and separately controlled deployment are distinct.
