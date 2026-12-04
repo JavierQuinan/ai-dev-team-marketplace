@@ -90,6 +90,10 @@ No skill assumes a specific framework. Detection patterns (`plugins/ai-dev-team/
 
 A technology is only reported when its evidence actually exists in the target repo — see [analyzing-codebase](plugins/ai-dev-team/skills/analyzing-codebase/SKILL.md).
 
+## Unreleased: resource-aware execution
+
+The proposed `optimizing-development-resources` skill addresses CI minutes, local RAM/disk pressure, duplicate work and safe runner selection. The existing `orchestrating-development-team` skill gains adaptive model routing (Sonnet coordination, Haiku bounded exploration, Opus critical specialist reasoning). These are source changes awaiting validation/release, not features of the published v0.2.1. No automatic billing changes or guaranteed savings.
+
 ## Installation
 
 New to Claude Code or installing AI Dev Team for the first time? See the [First-time setup guide](docs/getting-started/first-time-setup.md).

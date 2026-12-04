@@ -35,6 +35,10 @@ Implemented and runtime-verified in [PR #22](https://github.com/JavierQuinan/ai-
 - Issue-triage/labeling automation — remainder of the GITHUB family; revisit once there's evidence of real demand beyond direct `gh issue` usage.
 - Query performance optimization, RLS policy authoring/testing as a standalone concern beyond what `managing-database-migrations` covers at authoring time — remainder of the DATABASE family.
 
+## Deferred engineering infrastructure (no implementation authorized)
+
+- **Multi-provider CI and verified external quality gates** — future opt-in extension to `optimizing-development-resources` (not a separate skill). [Design-only proposal](docs/strategy/MULTI_PROVIDER_CI_PROPOSAL.md). Revisit only after explicit approval at a safe product-delivery checkpoint with adequate resources and an authorized pilot. No provider setup, active failover, or workflow changes now.
+
 ## DO NOT BUILD YET (with reason — see ADR 0004)
 
 - **Dedicated PR-description-authoring skill** — duplicates a Claude Code harness built-in (the "Creating pull requests" convention already in the system prompt).

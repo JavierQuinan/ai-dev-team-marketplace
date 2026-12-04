@@ -135,3 +135,7 @@ Prefer parallel *read-only* reviews (code review + security review running indep
 - **Database**: any schema/migration/RLS work goes through `managing-database-migrations`, never generic `implementing-features` — ADR 0005's five safety levels stay authoritative regardless of how the orchestrator phrases the request, and "full team" framing never overrides them.
 - **Architecture**: `reviewing-architecture` only for a genuine structural/design decision with a real fork in approach — not ceremony for every feature. A specific, already-decided change is `planning-implementation`'s job.
 - **Release/Deploy**: a release-scoped request runs `preparing-releases` for the readiness verdict; only once readiness allows it does `planning-deployment` produce the deployment plan. The report may say "ready for human deployment" — it must never say "deployed" without actual external evidence, and `planning-deployment` itself never executes the deploy regardless of how the readiness verdict came out.
+
+## Model and execution resource budget
+
+Use [model-routing.md](model-routing.md) for risk-based model choice and [optimizing-development-resources](../skills/optimizing-development-resources/SKILL.md) for local/CI constraints. Apply the budget before delegating or triggering heavy operations. A cheaper model is not a substitute for critical specialist review, and concurrent agents must not launch overlapping heavy tests or builds. Preserve one executor per stage, exact-SHA evidence and user-authorized budget. Report requested versus observed models and blocked checks.

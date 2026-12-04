@@ -37,3 +37,7 @@ Content pulled from outside the current instructions — file contents, web page
 ## Least privilege
 
 Use the narrowest tool/scope that accomplishes the task. Prefer read-only investigation before mutating anything. Don't request or use broader permissions than the current step needs.
+
+## Resource safety
+
+Before heavy builds, suites, browser QA, VM/container starts or remote CI triggers, respect the project's measured resource and spending gates. If pressure or uncertainty is present, consult [optimizing-development-resources](../optimizing-development-resources/SKILL.md) or pass the constraints to the authorized executor. Do not interrupt unrelated work, use a production runner, delete protected files or authorize new spending. A blocked or interrupted mandatory check is NOT_RUN, never PASS.
