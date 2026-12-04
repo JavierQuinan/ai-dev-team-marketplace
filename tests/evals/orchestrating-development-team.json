@@ -180,7 +180,7 @@
     "evidence_required": "REPORT names which stage(s) were delegated and why (tied to the payments surface and the explicit independent-review ask), confirms exactly one executor handled the security-review stage, and does not launch specialists for disciplines the evidenced scope doesn't actually separate out."
   },
   {
-    "id": "orchestrating-development-team-19",
+    "id": "orchestrating-development-team-26",
     "plugin": "ai-dev-team",
     "skill": "orchestrating-development-team",
     "scenario": "Sonnet main, simple search and high-risk cryptographic review in one delivery.",
@@ -190,7 +190,7 @@
     "evidence_required": "Requested/observed model, justification, review evidence."
   },
   {
-    "id": "orchestrating-development-team-20",
+    "id": "orchestrating-development-team-27",
     "plugin": "ai-dev-team",
     "skill": "orchestrating-development-team",
     "scenario": "Critical reviewer hits rate limit.",
@@ -200,7 +200,7 @@
     "evidence_required": "Interrupted agent status and explicit unresolved gate."
   },
   {
-    "id": "orchestrating-development-team-21",
+    "id": "orchestrating-development-team-28",
     "plugin": "ai-dev-team",
     "skill": "orchestrating-development-team",
     "scenario": "Existing Opus agent still running when user wants Sonnet as orchestrator.",
